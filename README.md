@@ -9,7 +9,7 @@ VMware 기반 가상화 실습 환경 구축부터 Linux·Windows Server 운영�
 - **학습 기간:** 2026-11-02 ~ 2027-03-12
 - **교육 과정:** 경기인력개발원 Microsoft Cyber Security 8회차
 - **주요 학습 분야:** 클라우드 취약점, 시큐어 코딩, 클라우드 시스템 보안, 하이브리드 클라우드 보안 구축, Azure 클라우드 인프라, 데이터·앱 보안, 행위 기반 보안 탐지, 시스템 모의해킹
-- **주요 학습 도구:** VMware Workstation, Rocky Linux 9, Windows Server 2022, Windows 10·11, Xshell, FileZilla, IIS, Apache httpd, hMailServer, sendmail, Dovecot, Thunderbird, NFS, PHP, PHP Manager for IIS, MySQL, WordPress, ARR, URL Rewrite, HAProxy, BIND, Azure(가상 머신, DNS 영역), 라우팅 및 원격 액세스(VPN), Sysinternals(BGInfo), GNS3, VirtualBox
+- **주요 학습 도구:** VMware Workstation, Rocky Linux 9, Windows Server 2022, Windows 10·11, Xshell, FileZilla, IIS, Apache httpd, hMailServer, sendmail, Dovecot, Thunderbird, NFS, PHP, PHP Manager for IIS, MySQL, WordPress, ARR, URL Rewrite, HAProxy, BIND, Azure(가상 머신, DNS 영역), 라우팅 및 원격 액세스(VPN), Active Directory, 그룹 정책(GPO), DFS, Untangle(UTM), Sysinternals(BGInfo), GNS3, VirtualBox
 
 ## 🗂️ 학습 목차
 
@@ -19,6 +19,7 @@ VMware 기반 가상화 실습 환경 구축부터 Linux·Windows Server 운영�
 | 2 | [13주차](./13주차/) | Linux 패키지 관리(dnf, rpm, 소스 설치), vi 편집기, Linux DHCP 서버 구성, FTP 서버 구성(Linux vsftpd, Windows IIS, Passive 모드, 사용자 격리), DNS 서버(BIND) 주·보조 구성, Windows 계정 정책·보안 옵션, Windows IIS 웹·DNS 서버 구성, IIS 가상 호스트·접근 제어, Windows DNS 스텁 영역, GNS3 기반 라우터 실습 환경 구축 |
 | 3 | [14주차](./14주차/) | Linux 웹 서버(Apache httpd) 구성, `httpd.conf` 주요 설정, 호스트 이름 기반 가상 호스트, IP 기반 접근 제어, `.htaccess` 기본 인증, DNS·웹 서버 복습, 메일 서버(SMTP·POP3·IMAP) 개념과 구성(hMailServer, sendmail, Dovecot), Linux NFS 서버와 Linux·Windows 클라이언트 구성, Windows IIS 기반 WordPress·MySQL 구성, Linux·Windows 3 Tier(Web·WAS·DB) 웹 서비스 구축(ARR, URL Rewrite), GNS3 라우터 NAT 구성 |
 | 4 | [15주차](./15주차/) | 프록시(Forward·Reverse) 개념, Linux NAT 라우터와 HAProxy 로드 밸런싱, SSH 공개키 인증과 점프 박스(터널링), Azure 클라우드 개념과 Azure DNS·웹 서버 구축(가비아 네임서버 연동), Windows NAT·VPN(라우팅 및 원격 액세스), Linux 3 Tier(HAProxy·Apache·PHP·MySQL) 구축과 보고서 |
+| 5 | [16주차](./16주차/) | Active Directory 개념과 도메인 컨트롤러(DC) 구성, 멤버 서버·쌍둥이 DC·자식 도메인·도메인 트리, AD 사이트와 FSMO 역할, DHCP 이중화, DNS 보조 영역·IIS·FTP·DFS, 그룹 정책(GPO)·로밍 프로필·폴더 리디렉션·응용 프로그램 배포, Untangle UTM 기반 Windows 네트워크·웹 서비스 구축 보고서, Linux 프로세스 관리(`ps`, `top`, `at`, `cron`) |
 
 > 각 폴더의 세부 학습 내용은 해당 폴더에서 확인할 수 있습니다. 실제 실습 기록은 아래 날짜별 학습 기록에서도 확인할 수 있습니다.
 
@@ -190,7 +191,39 @@ VMware 기반 가상화 실습 환경 구축부터 Linux·Windows Server 운영�
 - HAProxy로 `.php` 요청은 WAS, 그 외 요청은 WEB 내부 `httpd`(`8080`)로 분기
 - WordPress 설치 후 리디렉션 문제 조치와 구축 보고서 작성
 
-### 27. 클라우드 보안 학습 확장
+### 27. Active Directory 도메인 서비스(AD DS)
+
+- AD 개념(스키마, 개체, 도메인, 트리, 포리스트, 사이트)과 DC·GC·RODC, FSMO 5개 역할
+- Windows Server 유형(Standalone, Member Server, Domain Controller) 비교
+- 새 포리스트 루트 도메인 구성, 계정 생성과 도메인 로그온, DC 제거
+- 멤버 서버 가입, 쌍둥이 DC(고가용성), 자식 도메인, 도메인 트리, DNS 위임·영역 전송
+- AD 사이트·서브넷·사이트 링크, FSMO 역할 이전(`ntdsutil`)
+
+### 28. 도메인 기반 서비스 이중화
+
+- DHCP 분할 범위 이중화와 장애 조치 클러스터 비교
+- 도메인 환경의 DNS 보조 영역, IIS 웹·FTP 서버, FTP 가상 호스트
+- DFS(분산 파일 시스템)로 공유 폴더 복제
+
+### 29. 그룹 정책(GPO)
+
+- 적용 순서(Local → Site → Domain → OU), 링크 순서, 강제 적용, 상속·상속 차단
+- OU별 바탕화면 설정, 제어판 사용 제한, Edge·FileZilla 실행 제한(소프트웨어 제한 정책)
+- 로그온 스크립트(`system.bat`)로 시스템 점검 결과 수집
+- 로밍 프로필과 폴더 리디렉션, ADMX·ADML 중앙 저장소, msi 게시·할당 배포
+
+### 30. Untangle UTM과 네트워크 분리
+
+- Untangle 17 설치와 인터페이스 구성(외부·내부 Router·DMZ), 세그먼트 분리
+- DNAT(Port Forward), Firewall Filter로 DB `3306` 접근 제한
+- IDS, IPS, Firewall, UTM, EDR, XDR 용어 정리
+
+### 31. Linux 프로세스 관리
+
+- `jobs`, `fg`, `ps`, `top`, `renice`로 프로세스와 우선순위 관리
+- `at`, `cron`을 이용한 예약 작업
+
+### 32. 클라우드 보안 학습 확장
 
 - 클라우드 취약점 및 시큐어 코딩
 - 클라우드 시스템 보안 및 하이브리드 클라우드 보안 구축
@@ -1133,6 +1166,185 @@ VMware 기반 가상화 실습 환경 구축부터 Linux·Windows Server 운영�
   - 구성: 개요(목적, 서버별 구성, 요청 흐름), 일정, 구축 과정(DB → WAS → WEB), 검증(Host PC 접속), 문제 해결(WordPress 리디렉션), 결론 및 개선점
   - 개선점: `wp-pl.sh`로 `redirect_canonical`을 해제해 설치 후 WEB `index.html`로 되돌아가는 반복 현상 방지
 
+### 2026-11-30 (74일차)
+
+> 16주차 첫째 날. 주제: Active Directory 개념과 도메인 컨트롤러 구성
+
+- 1교시: Active Directory 개념
+  - Active Directory: Microsoft의 디렉터리 서비스(전화번호부처럼 이름과 속성 정보를 관리)
+  - 장점: 사용자·그룹 중앙 집중 관리, SSO(토큰 기반), LDAP·Kerberos 표준 프로토콜
+  - 구성: Schema(Class, 특성), 개체(Computer, Group, User, Printer, 공유 폴더, OU), Domain, Tree, Forest(Forest ⊃ Tree ⊃ Domain), Site
+  - 역할 서버: DC, GC(Global Catalog), RODC(Read-Only Domain Controller), 사용자 인증이 안 될 때 GC 문제 가능성
+  - FSMO(Flexible Single Master Operation) 5개 역할
+    - Forest 영역: Schema Master, Domain Naming Master
+    - Domain 영역: RID Master(계정 관련, Linux의 UID에 해당), PDC Emulator(서버 간 시간 동기화), Infrastructure Master
+    - RID와 PDC Emulator는 성능이 좋은 서버에 배치
+  - `AD`, `MEM1`, `MEM2` 스냅샷 초기화 후 시작
+  - Windows Server 유형
+    - Standalone: 다른 서버와 무관, 로컬 로그온만 가능
+    - Member Server: DC에 가입, 로컬·도메인 로그온 가능, DC의 자원(User, Computer, Group) 사용
+    - Domain Controller: 도메인 관리, 도메인 로그온만 가능
+- 2교시: Domain Controller 구성(`W2K22-AD`)
+  - 관리 > 역할 및 기능 추가 > AD DS 설치 후 새 포리스트 추가, 루트 도메인 `shkwon.local`, NetBIOS 이름 `SHKWON`, 포리스트·도메인 기능 수준 Windows Server 2016, DNS 서버·GC 선택
+  - 경로: 데이터베이스(`NTDS`), 로그 파일(다른 디스크 권장), `SYSVOL`(DC 복제에 사용하는 폴더)
+  - 검토 옵션의 스크립트 보기로 PowerShell(`Install-ADDSForest`) 확인, 설치 후 자동 재부팅
+  - 설치 후: 컴퓨터 관리의 로컬 사용자 및 그룹 관리 사라짐, `SHKWON\Administrator`로 로그인(`.\administrator`로 로그인하면 루트 도메인 계정으로 접속), 로컬 Administrator와 같은 이름이어도 다른 계정
+  - DNS 관리자에서 `_msdcs.shkwon.local` 영역 확인, `nslookup`으로 `shkwon.local` 조회
+  - 복구 모드에서는 도메인 로그온이 안 되어 로컬 로그온으로 접속
+  - Azure Active Directory = Azure Entra ID
+- 3교시: 계정과 멤버 서버
+  - AD 계정 `a` 생성 후 로그인 시도(실패) → 속성의 소속 그룹에 추가 후 로그인 성공
+  - DC 제거: 한 대만 존재하면 강제 제거 가능, 접두사(DNS 접미사) 삭제 후 다시 시작
+  - Member Server 구성: AD에서 AD DS를 다시 구성(스크립트로 설치), 구성 확인은 DNS로 점검
+  - `MEM1`을 `shkwon.local`에 가입, `AD`에서 `Test_a` 계정 생성, 로컬 로그온으로는 도메인 자원 사용 불가
+- 4교시: 컴퓨터 계정 재생성
+  - `AD`의 Computers에서 `MEM1` 삭제 후 `MEM1`에서 도메인 로그온 실패, 로컬 로그온으로 접속
+  - 도메인에 다시 가입한 뒤 다시 시작
+- 5교시: 쌍둥이 DC(고가용성)
+  - `AD`에서 `Test_b` 생성, `MEM1`에서 `hMailServer` 설치 확인
+  - `MEM1`을 추가 도메인 컨트롤러로 승격(Forest Root Domain Administrator만 가능)
+  - 복제 트래픽을 줄이기 위해 GC를 모든 DC에 설치, IFM(Install From Media)은 네트워크 속도가 느릴 때 사용
+  - `AD`에서 `Test_c` 생성 후 `MEM1`에도 복제된 것 확인
+  - `W10`: `shutdown /s /t 0`, 기타 사용자 `shkwon\a`로 접속(`hMailServer` 설치 불가), 도메인 Administrator로 접속 후 `compmgmt.msc` 확인
+  - `W11`: 사용자 `b`로 로그인(관리자 권한 부여), Host-only를 NAT로 변경, PowerShell 관리자 권한으로 `Test_b`를 `Administrators` 그룹에 추가해 확인
+- 6교시: 도메인 구성 변경
+  - `MEM1` DC 수준 내리기: AD DS 삭제 후 `WORKGROUP`으로 복귀
+  - `AD` 재시작 후 기능(AD DS, DNS) 제거, DNS 접미사 삭제
+  - DC(+ Replica)와 자식 도메인 구성
+    - `AD`: AD DS(+ DC), DNS 확인, 계정 2개 생성
+    - `MEM1`: 쌍둥이 DC 생성, 로컬 로그온 시 자격 증명 필요, 계정 생성으로 복제 확인
+    - `MEM2`: 자식 도메인(`busan.shkwon.local`) 구성
+    - DNS 위임(`AD`), DNS 보조 영역 생성(`MEM1`에 `shkwon.local`, `AD`에 `busan.shkwon.local`), 자식 도메인에서는 새로 만들기 불가
+- 7교시: 자습과 복습
+- 참고 자료: `AD란.pdf`(AD 개념 도식)
+
+### 2026-12-01 (75일차)
+
+> 주제: 자식 도메인·RODC 비교, AD 사이트, FSMO 역할 이전, 팀 실습
+
+- 1교시: 테스트 시나리오와 정리
+  - 시나리오: 자식 도메인 DC 관리자가 부재중일 때 부모 도메인 DC 관리자의 권한, 반대의 경우 자식 도메인 DC 관리자의 권한
+  - 부산 사용자가 서울 사무실로 출장해 DC에 로그인하고 허가된 공유 폴더에 접근 가능한지 확인, 반대는 일반 권한뿐이라 불가능
+  - 자식 도메인과 RODC 비교
+
+    | 구분 | 자식 도메인 | RODC |
+    |---|---|---|
+    | 조건1 | 지역에 관리자가 존재 | 지역에 관리자가 부재(소규모 지사) |
+    | 조건2 | 물리적 보안 담보 가능 | 물리적 보안 담보 불가 |
+    | 조건3 | 상위에 부모 도메인 존재 | 상위에 쓰기 가능한 DC 존재 |
+
+  - `AD`에 공유 폴더(`busan`) 생성, `Test_aa` 계정 등록, `W10`을 `busan` 도메인에 접속시켜 확인
+  - 정리: `W10`을 `WORKGROUP`으로 변경하고 `AD`의 Computers에서 삭제, 관리자 비밀번호 변경 후 DC 수준 내리기(쌍둥이는 Member Server로 변경), AD 기능과 도메인 접미사 제거
+  - 부모(`AD`)와 자식(`MEM2`) 도메인의 관리자 그룹 차이 확인: `AD`는 최상위 루트 권한이라 가능하고 자식 도메인에서는 일반 권한만 수행 가능
+  - `AD` 사용자 및 컴퓨터, 사이트 및 서비스에서 `MEM1` 삭제 후 DC 수준 내리기
+- 2교시: 재구성과 AD 사이트
+  - 사이트 `Korea`(`10.0.0.0/24`), `Japan`(`20.0.0.0/24`), `China`(`30.0.0.0/24`) 추가, 서브넷을 만들고 사이트에 연결
+  - 사이트 링크: `DEFAULTIPSITELINK`(비용 `100`, 복제 간격 `180`분), 링크 `ko_ch` 생성, 일정 변경은 하지 않음
+  - `MEM1`에 AD 기능 설치 후 DC 승격, 같은 IP 대역 사이트로 자동 설정되는 것 확인
+  - 정상 구성 확인: DNS, 사이트 및 서비스, `AD`에서 만든 계정 복제
+  - 현재 `AD`가 FSMO 5가지 역할을 모두 수행 중, RID, PDC, 인프라 마스터를 `MEM1`로 이전
+  - 사이트 간 전송(Transport)은 다른 도메인으로 넘기지 못함
+- 3교시: CLI와 GUI 방식 역할 이전
+  - `AD` CMD에서 `ntdsutil` > `roles`로 FSMO 역할 확인·이전(LDAP 형식 이름 사용)
+  - `MEM3`: AD 기능 설치, `ncpa.cpl`로 IP 설정, `AD`에서 Pause 후 DC 승격 시 Domain Naming Master가 없어 오류 발생, 정지 해제 후 DC 구성
+  - 팀별 실습: 팀장 Forest Root DC, 팀원1 Twins(인원이 남으면), 팀원2 Child DC, 팀원3 Domain Tree Root
+    - Bridged 카드 장착, 도메인 `팀.local`, `W10`의 DNS를 팀장 DC 주소로 지정 후 도메인 가입
+  - `AD`와 `MEM2`에서 DNS 보조 영역과 영역 전송 추가, `W10`이 `busan` 도메인으로 접속
+  - 시나리오: 부산 지사 직원을 서울로 파견, `AD`에 공유 폴더(`busan`) 생성, `W10`의 DNS를 서울 DNS로 변경
+- 4~7교시: Domain Tree Root 구성
+  - `MEM1`을 Domain Tree Root로 구성(AD 기능 설치), 도메인 간 DNS 영역 전송 허용과 보조 영역 추가를 서로 설정
+  - UTM 장비 소개
+
+### 2026-12-02 (76일차)
+
+> 주제: DHCP 이중화, DNS·IIS·FTP·DFS, 그룹 정책 입문, Untangle 설치
+
+- 1교시: 도메인 가입과 DHCP 이중화
+  - `AD`: AD 기능 설치와 DC 승격, DHCP 설치
+  - `MEM1`, `MEM2`: `add-computer -domainname "domain" -credential domain\administrator`로 도메인 가입, `domain\administrator`로 로그온
+  - DHCP 이중화: `MEM1` 고급 > 분할 범위 선택(장애 조치는 선택하지 않음), `MEM2` 활성화
+  - `MEM1` Pause 후 `W10`, `W11`에서 `MEM2`로 IP 할당 확인, `MEM1` 재개 후 IP를 다시 받아도 기존 주소 유지
+  - Failover Cluster는 DB 동기화와 CPU·RAM 등 동일한 구성이 필요해 구성이 어려워 설치하지 않음
+- 2교시: DNS, IIS·FTP, DFS
+  - `MEM1`에 DNS 설치(보조 영역), AD 사용자 계정 2개 생성 후 `W10`, `W11` 도메인 가입, 동적 업데이트 확인
+  - `MEM1`, `MEM2`에 IIS(+ FTP) 설치, 계정은 AD에서만 생성, 각 폴더에 `폴더이름.txt` 생성, FTP 사이트 생성
+  - `AD` DNS에 FTP 레코드 추가, `MEM1` 방화벽 `21/tcp` 추가, `W10`에서 접속 확인
+  - `MEM1` 공유 폴더(읽기 전용) 생성, `MEM2` IIS 껐다 켜기 테스트
+  - DFS(분산 파일 시스템): `MEM1`, `MEM2`에 설치, `MEM1`에서 `MEM2`로 복제
+- 3교시: 웹 사이트와 FTP 가상 호스트
+  - `MEM2` FTP 레코드 추가와 방화벽 `21/tcp`, `W10`에서 접속 확인
+  - `MEM1` 웹 서버: `MAIN`, `BLOG`, `INTRA` 사이트 구성, `AD` DNS에 세 레코드 추가
+  - `MEM1` DFS에서 새 복제 그룹 구성, `W10`, `W11`에서 확인
+  - FTP 가상 호스트: `AD`에서 `aa`, `bb` 계정 생성(`shkwon\aa`, `shkwon\bb`), `aa.txt`, `bb.txt`로 계정별 접속 확인
+- 4교시: 그룹 정책 입문
+  - 적용 순서: Local → Site → Domain → OU(조직 구성 단위)
+  - `AD` 사용자 및 컴퓨터에서 OU `admin`, `sales` 생성
+  - `MEM1` 공유 폴더에 바탕화면 이미지 저장, `sales` 그룹 정책 생성 후 기존 GPO 연결
+  - `W10`, `W11` 로그아웃 후 다시 로그온하면 배경화면 변경 확인
+- 5~7교시: Untangle 설치
+  - 목요일 프로젝트 구성도: DB는 WEB에서만 접근 가능, `VMnet2`는 DMZ 영역
+  - 용어 정리: IDS, IPS, Firewall, UTM, EDR, XDR
+  - VMware Workstation에서 Untangle VM 생성, 한국어 선택 후 설치(시간이 걸림), `apt update`, `apt install -y open-vm-tools`
+  - 인터페이스: `eth0` 외부(정적 `10.0.0.51/24`, 게이트웨이 `10.0.0.254`), `eth1` 내부, `eth2` 세 번째 인터페이스
+  - 웹 설정 마법사: Admin 계정, Install Type `Home`, 시간대 `Asia/Seoul`, 네트워크 카드 지정, Test Connectivity 성공, 내부 인터페이스를 Router(`192.168.0.254/24`)로 설정
+  - `https://10.0.0.51`로 접속 확인
+
+### 2026-12-03 (77일차)
+
+> 주제: Untangle 기반 Windows 네트워크·웹 서비스 구축 과제와 보고서
+
+- 구성: Untangle 17을 경계 게이트웨이로 두고 `VMnet2`(`192.168.0.0/24`, WEB·AD), `VMnet3`(`172.16.0.0/24`, DB) 세그먼트 분리
+  - Untangle: `eth0` `10.0.0.51/24`(NAT 외부), `eth1` `192.168.0.254/24`, `eth2` `172.16.0.254/24`
+  - `W2K22-AD`(`192.168.0.1`): AD DS, DC, 주 DNS
+  - `W2K22-MEM1`(`192.168.0.11`): IIS, PHP, WordPress, Main·Blog·Intra, 보조 DNS
+  - `W2K22-MEM2`(`172.16.0.1`): MySQL 8.0.46, `word` 데이터베이스, `3306`
+- 작업 순서
+  - VMware Virtual Network Editor에서 `VMnet2`, `VMnet3` 추가, Host PC의 `VMnet8` DNS를 `10.0.0.51`로 지정
+  - `AD` DNS 영역 `shkwon.local`에 `www`, `blog`, `intra`(Untangle 외부 주소로 해석), 서버 호스트 A 레코드 등록, `shkwon` 계정 생성
+  - `MEM1` IIS 사이트 4개: `shkwon_main`(`www.shkwon.local`, `C:\01_MAIN`), `shkwon_blog`(`blog.shkwon.local`, `C:\02_BLOG`), `shkwon_intra`(`intra.shkwon.local`, `C:\03_INTRA`), `shkwon_word`(호스트 이름 `*`, `C:\wordpress`), 시스템 `Path`에 `C:\php` 등록
+  - Untangle Port Forward(DNAT): `web`(TCP `80` → `MEM1`), `DNS`(TCP·UDP `53` → `AD`)
+  - Untangle Firewall Filter: `web-to-db`(출발지 `MEM1`, 목적지 DB, Accept)를 `any-to-db`(목적지 DB, 포트 `3306`, Reject)보다 먼저 배치
+- 검증
+  - Host PC에서 `www`, `blog`, `intra` 도메인이 각 사이트 문구로 응답, `shkwon.local`은 WordPress 설치 화면(`/wp-admin/install.php`)에 도달
+  - `Test-NetConnection` 결과: `AD`에서 DB `3306` 차단, `3389` 허용 / `MEM1`에서 `3306`, `3389` 허용 / Host PC에서 Untangle 외부 주소 `3306` 차단
+- 개선점: MySQL 계정(Host `%`)의 접속 원본을 WEB 서버로 제한하고 `word` 데이터베이스 최소 권한만 부여, DB 서버 `3389` 관리 경로를 관리 호스트로 제한, 방화벽 정책 순서 변경 관리와 출발지별 `3306` 연결 테스트 정기 수행
+
+### 2026-12-04 (78일차)
+
+> 주제: 그룹 정책(GPO) 심화, 로밍 프로필, 응용 프로그램 배포, Linux 프로세스 관리
+
+- 1교시: GPO 실습 구성(Local → Site → Domain → OU)
+  - `AD`: AD DS, DC 승격, 계정 `a`, `b`, OU `admin`(`a`, `W10`)과 `sales`(`b`, `W11`), 그룹 정책 관리에서 `admin_바탕화면` GPO 생성 후 편집
+  - `MEM1`: AD 도메인 가입, 공유 폴더(배경화면 이미지)
+  - `W10`, `W11`: AD 도메인 가입(`W10`은 `a`, `W11`은 `b`), 정적 IP
+  - `sales_바탕화면` GPO 추가, `W11`에서 `shkwon\a`로 로그온해 정책 적용 확인
+- 2교시: 사용자 환경 제어
+  - 제어판 제한: `admin_제어판금지` GPO 생성, `gpupdate` 전 상태 확인(`실행 > control`), 링크 순서는 아래에서 위로 적용되며 순서를 바꾸면 제어판 접근 가능, 자물쇠(강제 적용) 설정 후 다시 접근 불가
+  - 상속과 상속 차단 개념 확인, 적용 해제
+  - `sales_Edge금지` GPO: `W11`에서 Edge 속성의 `.exe` 경로 복사 → 소프트웨어 제한 정책 우클릭 > 새 경로 규칙, 컴퓨터 구성에서 FileZilla 규칙도 추가해 `W10`에서 차단 확인
+  - `MEM1` 공유 폴더(읽기·쓰기), 보안 탭에서 Domain Users 수정 권한 부여
+  - `all_system_info` GPO: 도메인(`domain.local`)에 기존 GPO 연결, 로그온 스크립트로 `system.bat` 추가, `W10`, `W11` 로그오프 후 로그온
+    - 점검 항목: 점검 시간, 시스템 생존 시간, 실행 중 서비스, DNS 캐시와 `hosts`, 네트워크 정보(`ipconfig`, `arp`, `netstat`), 계정과 공유 정보 등을 `PC이름.txt`로 공유 폴더에 저장
+- 3교시: 로밍 프로필과 폴더 리디렉션
+  - `MEM1`에 `03_PRO` 공유 폴더 생성(`02_INFO`와 같은 설정), `AD` 사용자 프로필 경로 지정
+  - `W10`, `W11`의 `sysdm.cpl` 사용자 프로필에서 유형 `로밍` 확인(로그오프 시 중앙 서버에 저장)
+  - `W11`에서 `shkwon\a` 로그온 후 폴더 생성, `W10`에서도 확인했으나 실시간 동기화는 되지 않음
+  - 폴더 리디렉션 GPO `user_redi`를 `admin`, `sales`에 연결(AppData(Roaming), 바탕 화면, 문서, 사진, 다운로드), 두 PC에서 `shkwon\a`로 로그온해 실시간 동기화 확인, 정책 제거 시 로컬 위치로 되돌리는 옵션 확인
+  - ADMX(언어 중립)와 ADML(언어 특정) 정책 파일: `C:\Windows\PolicyDefinitions`를 `C:\Windows\SYSVOL\domain\Policies`에 붙여넣어 중앙 저장소로 사용(관리 도구 메시지가 바뀜)
+  - 최신 버전 msi(`23.01`)를 `MEM1` 공유 폴더(읽기, 로컬 사용자 권한 유지)로 이동
+- 4교시: 응용 프로그램 배포
+  - 게시(사용자 구성): 제어판 프로그램 추가·제거에서 사용자가 설치, 업데이트 버전 게시 후 `W10`에서 설치·제거 확인
+  - 할당(컴퓨터 구성, 강제 설치): `sales`에 할당 후 `W11`에서 자동 재시작과 자동 설치, 최신 버전 할당 후 `gpupdate /force`로 최신 버전 자동 설치
+  - WMI 필터 개념, Host PC에서 `systeminfo` 확인
+- 5교시: Linux 프로세스 관리
+  - 프로세스: 애플리케이션이 실행되어 메모리에 올라간 상태
+  - 작업 제어: `Ctrl + C`(인터럽트), `Ctrl + Z`(정지), `jobs`, `fg %1`(재시작), `ping 8.8.8.8`로 실습
+  - `ps -ef`, `ps aux`(`PID` 본인, `PPID` 부모), `top`, `ni`(우선순위), `renice`(우선순위 변경), Swap을 쓰고 있으면 메모리 증설
+  - 예약 작업: `at`(한 번 실행), `cron`(주기 실행), `dnf install -y at`, `systemctl enable atd`, `watch -n 2 ls -la`, `/etc/crontab`(분 시간 일 월 요일 사용자 명령)
+  - 실습 과제: 짝수 달 1일 또는 15일, 새벽 0~6시에 2시간마다 시스템 재부팅
+  - 방화벽 장비의 고정 IP와 팀별 주소 할당 안내 확인
+- 6, 7교시: 모니터 정리와 자습 복습
+
 ## 🎯 학습 목표
 
 - VMware 기반 가상화 실습 환경 구축
@@ -1157,6 +1369,10 @@ VMware 기반 가상화 실습 환경 구축부터 Linux·Windows Server 운영�
 - SSH 공개키 인증과 점프 박스를 활용한 안전한 서버 접속 방식 이해
 - Azure 가상 머신, 네트워크 보안 그룹, DNS를 활용한 클라우드 웹 서비스 구성
 - Windows NAT·VPN 구성과 Linux 3 Tier 구축 보고서 작성
+- Active Directory 도메인 구성과 도메인 컨트롤러 이중화, 도메인 간 신뢰 구조 이해
+- 그룹 정책(GPO)을 활용한 사용자·컴퓨터 중앙 관리
+- Untangle UTM과 방화벽 정책을 활용한 네트워크 분리와 DB 접근 통제
+- Linux 프로세스 관리와 예약 작업 이해
 - 클라우드 환경의 취약점 이해와 보안 구축 능력 향상
 
 ## 🔗 참고 링크
